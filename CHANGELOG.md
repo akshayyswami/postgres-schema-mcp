@@ -4,6 +4,13 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-17
+
+### Fixed
+
+- On the PyPI page the demo GIF did not load and the links to the license and the docs were broken, because the README used paths inside the repository and PyPI cannot resolve them. They are full GitHub addresses now. The server itself is unchanged.
+- The README and `docs/architecture.md` said the server is built on `mcp` 2.0.0. It has pinned 2.3.0 since 0.1.2.
+
 ## [0.1.2] - 2026-11-25
 
 ### Changed

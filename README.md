@@ -1,7 +1,7 @@
 # postgres-schema-mcp
 
 [![CI](https://github.com/akshayyswami/postgres-schema-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/akshayyswami/postgres-schema-mcp/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/akshayyswami/postgres-schema-mcp/blob/main/LICENSE)
 [![MCP 2026-07-28](https://img.shields.io/badge/MCP-2026--07--28-blue.svg)](https://modelcontextprotocol.io)
 
 **Schema access for an agent is a retrieval problem, not a dump.**
@@ -10,13 +10,13 @@ An MCP server that gives an AI agent the relevant slice of a wide Postgres schem
 
 <!-- mcp-name: io.github.akshayyswami/postgres-schema-mcp -->
 
-![Terminal demo: one question retrieves a small slice of the schema, and the read-only guard blocks a DELETE hidden inside a CTE.](docs/demo.gif)
+![Terminal demo: one question retrieves a small slice of the schema, and the read-only guard blocks a DELETE hidden inside a CTE.](https://raw.githubusercontent.com/akshayyswami/postgres-schema-mcp/main/docs/demo.gif)
 
 ---
 
 ## The number
 
-Measured on the seeded AdventureWorks database in this repo: <!-- eval:context.tables -->68<!-- /eval --> tables across <!-- eval:context.schemas -->5<!-- /eval --> schemas, over the <!-- eval:context.questions -->26<!-- /eval --> questions in [`evals/questions.yaml`](evals/questions.yaml).
+Measured on the seeded AdventureWorks database in this repo: <!-- eval:context.tables -->68<!-- /eval --> tables across <!-- eval:context.schemas -->5<!-- /eval --> schemas, over the <!-- eval:context.questions -->26<!-- /eval --> questions in [`evals/questions.yaml`](https://github.com/akshayyswami/postgres-schema-mcp/blob/main/evals/questions.yaml).
 
 | | Tokens |
 |---|---|
@@ -331,7 +331,7 @@ The server authenticates as `scout_ro`, which is granted `SELECT` and nothing el
 
 The seeded database goes one step further. `init/20-grants.sql` revokes `EXECUTE` from `PUBLIC` on the functions the guard refuses (`pg_sleep`, `set_config`, advisory locks, `nextval`, large objects, `crosstab`), and gives `scout_ro` a connection limit and a temp-file limit. A name the guard missed is then refused by the database. Point `PGSS_DSN` at your own database and you need to give that role the same limits yourself.
 
-[`tests/integration/test_readonly_role.py`](tests/integration/test_readonly_role.py) sends `DELETE`, `UPDATE`, `INSERT`, `TRUNCATE`, `DROP`, `ALTER`, `CREATE TABLE`, `CREATE TEMP TABLE`, `CREATE INDEX` and `GRANT` straight to Postgres, bypassing the guard, and asserts the database refuses each one. That test is the proof the bottom layer holds without the parser.
+[`tests/integration/test_readonly_role.py`](https://github.com/akshayyswami/postgres-schema-mcp/blob/main/tests/integration/test_readonly_role.py) sends `DELETE`, `UPDATE`, `INSERT`, `TRUNCATE`, `DROP`, `ALTER`, `CREATE TABLE`, `CREATE TEMP TABLE`, `CREATE INDEX` and `GRANT` straight to Postgres, bypassing the guard, and asserts the database refuses each one. That test is the proof the bottom layer holds without the parser.
 
 ---
 
@@ -366,7 +366,7 @@ Ranking now adds one damped round of score propagation across foreign keys. Meas
 
 ### BM25 vs Titan embeddings: the lexical backend wins
 
-Both backends were measured on the same <!-- eval:context.questions -->26<!-- /eval --> questions. The Titan figures are **recorded, not re-measured here**: they come from a run on <!-- eval:baseline.titan.recorded -->2026-08-07<!-- /eval --> against the real Bedrock service (<!-- eval:baseline.titan.model_id -->amazon.titan-embed-text-v2:0<!-- /eval -->, <!-- eval:baseline.titan.invocations -->94<!-- /eval --> invocations), and are kept with that date in [`evals/baseline/titan-bedrock.json`](evals/baseline/titan-bedrock.json). CI has no AWS credentials, so it does not re-run them. The BM25 rows are measured on every push.
+Both backends were measured on the same <!-- eval:context.questions -->26<!-- /eval --> questions. The Titan figures are **recorded, not re-measured here**: they come from a run on <!-- eval:baseline.titan.recorded -->2026-08-07<!-- /eval --> against the real Bedrock service (<!-- eval:baseline.titan.model_id -->amazon.titan-embed-text-v2:0<!-- /eval -->, <!-- eval:baseline.titan.invocations -->94<!-- /eval --> invocations), and are kept with that date in [`evals/baseline/titan-bedrock.json`](https://github.com/akshayyswami/postgres-schema-mcp/blob/main/evals/baseline/titan-bedrock.json). CI has no AWS credentials, so it does not re-run them. The BM25 rows are measured on every push.
 
 | Backend | FK propagation | recall@8 | precision@8 | complete recall |
 |---|---|---|---|---|
@@ -402,11 +402,11 @@ BM25 stays the default, which also means the repo runs offline with no credentia
 
 Every scenario that tests protocol behaviour rather than fixture presence passes: `tools-list`, `tools-call-simple-text`, `tools-call-error`, `resources-list`, `prompts-list`, `ping`, `server-initialize`, `server-sse-multiple-streams` and `dns-rebinding-protection`.
 
-This result is recorded in [`evals/baseline/conformance.json`](evals/baseline/conformance.json), not re-run in CI. Wiring it in would mean checking in a baseline of <!-- eval:baseline.conformance.failed -->21<!-- /eval --> expected failures, and a baseline that large hides regressions instead of catching them.
+This result is recorded in [`evals/baseline/conformance.json`](https://github.com/akshayyswami/postgres-schema-mcp/blob/main/evals/baseline/conformance.json), not re-run in CI. Wiring it in would mean checking in a baseline of <!-- eval:baseline.conformance.failed -->21<!-- /eval --> expected failures, and a baseline that large hides regressions instead of catching them.
 
 ### Spec version
 
-Built against MCP protocol revision **2026-07-28** on the official Python SDK `mcp==2.0.0`, pinned exactly because the v1 line continues in parallel and the two APIs are not compatible. That revision made the protocol stateless, so there is no session handling anywhere in this codebase. Details, and what changed in the SDK, are in [`docs/architecture.md`](docs/architecture.md).
+Built against MCP protocol revision **2026-07-28** on the official Python SDK `mcp==2.3.0`, pinned exactly because the v1 line continues in parallel and the two APIs are not compatible. That revision made the protocol stateless, so there is no session handling anywhere in this codebase. Details, and what changed in the SDK, are in [`docs/architecture.md`](https://github.com/akshayyswami/postgres-schema-mcp/blob/main/docs/architecture.md).
 
 ---
 
@@ -421,7 +421,7 @@ make evals      # re-measure and rewrite evals/results/latest.json
 make fixtures   # re-freeze the schema from the running database
 ```
 
-Inspect the server with `mcp dev src/postgres_schema_mcp/server.py`. Design decisions, with dates and the alternatives considered, are in [`docs/DECISIONS.md`](docs/DECISIONS.md). Contributions: [CONTRIBUTING.md](CONTRIBUTING.md).
+Inspect the server with `mcp dev src/postgres_schema_mcp/server.py`. Design decisions, with dates and the alternatives considered, are in [`docs/DECISIONS.md`](https://github.com/akshayyswami/postgres-schema-mcp/blob/main/docs/DECISIONS.md). Contributions: [CONTRIBUTING.md](https://github.com/akshayyswami/postgres-schema-mcp/blob/main/CONTRIBUTING.md).
 
 ## License
 

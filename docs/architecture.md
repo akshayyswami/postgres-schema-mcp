@@ -42,7 +42,7 @@ src/postgres_schema_mcp/
 
 ## Spec version
 
-Built against MCP protocol revision 2026-07-28 on the official Python SDK `mcp==2.0.0`, pinned exactly because the v1 line continues in parallel and the two APIs are not compatible.
+Built against MCP protocol revision 2026-07-28 on the official Python SDK `mcp==2.3.0`, pinned exactly because the v1 line continues in parallel and the two APIs are not compatible.
 
 That revision made the protocol stateless. The `initialize` handshake, `notifications/initialized`, sessions and `Mcp-Session-Id` are gone, replaced by `server/discover` plus a per-request `_meta` envelope carrying the protocol version and the client's capabilities. There is no session handling anywhere in this codebase for that reason. Every result now carries a `resultType`, cacheable methods carry `ttlMs` and `cacheScope`, HTTP+SSE is deprecated in favour of stdio and Streamable HTTP, and sampling, roots and logging are deprecated. This server builds on none of them.
 
